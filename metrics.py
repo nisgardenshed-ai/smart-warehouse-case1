@@ -94,11 +94,17 @@ class InventoryKPIs:
     acceleration_general_pct: float  # weekly decay
     acceleration_flu_pct: float
     scrap_target_pct: float
+    # NEW: bin-level & turnover metrics
+    avg_turnover_days: float
+    low_stock_bins: int
+    overstock_bins: int
+    replenishment_alerts: int
+    promotion_candidates: int
 
 
 def inventory_kpis(orders: pd.DataFrame, scenario_mult: float) -> InventoryKPIs:
     if orders.empty:
-        return InventoryKPIs(0, 0, 0, 0.0, 0.0, 0.0, 4.8)
+        return InventoryKPIs(0, 0, 0, 0.0, 0.0, 0.0, 4.8, 0.0, 0, 0, 0, 0)
     near = orders[orders["shelf_remaining_days"] <= NEAR_EXPIRY_THRESHOLD_DAYS]
     near_value = float(near["case_value"].sum())
     near_count = int(len(near))
@@ -109,6 +115,30 @@ def inventory_kpis(orders: pd.DataFrame, scenario_mult: float) -> InventoryKPIs:
     flu_scrap = NEAR_EXPIRY_BASELINE * (1.0 + max(0.0, scenario_mult - 1.0) * 0.25)
     general_scrap = NEAR_EXPIRY_BASELINE
     # Acceleration = scrap / 4.8% (a ratio)
+
+    # Turnover: synthetic metric based on shelf_remaining and order velocity
+    # Higher shelf_remaining + lower qty moved = higher turnover days
+    avg_turnover = float(orders["shelf_remaining_days"].mean() * 0.22)
+
+    # Bin-level stock simulation (aggregated by location_id)
+    bin_stock = orders.groupby("location_id").agg(
+        total_qty=("qty", "sum"),
+        total_value=("case_value", "sum"),
+        n_skus=("sku_id", "nunique"),
+    ).reset_index()
+    # Low stock: bins with very low qty relative to SKU count
+    low_stock = int((bin_stock["total_qty"] / bin_stock["n_skus"].clip(lower=1) < 15).sum())
+    # Overstock: bins with high qty per SKU
+    overstock = int((bin_stock["total_qty"] / bin_stock["n_skus"].clip(lower=1) > 120).sum())
+
+    # Replenishment alerts: low_stock + bins with near_expiry dominant
+    near_expiry_bins = orders[orders["near_expiry"]].groupby("location_id").size()
+    repl_alert = low_stock + int((near_expiry_bins > 3).sum())
+
+    # Promotion candidates: near_expiry (<60d) with low outbound velocity (fewer orders)
+    promo = orders[orders["shelf_remaining_days"] <= 60]
+    promo_candidates = int(len(promo))
+
     return InventoryKPIs(
         general_scrap_pct=general_scrap * 100.0,
         flu_scrap_pct=flu_scrap * 100.0,
@@ -117,6 +147,11 @@ def inventory_kpis(orders: pd.DataFrame, scenario_mult: float) -> InventoryKPIs:
         acceleration_general_pct=0.0,
         acceleration_flu_pct=100.0 * (flu_scrap - NEAR_EXPIRY_BASELINE) / NEAR_EXPIRY_BASELINE,
         scrap_target_pct=NEAR_EXPIRY_BASELINE * 100.0,
+        avg_turnover_days=avg_turnover,
+        low_stock_bins=low_stock,
+        overstock_bins=overstock,
+        replenishment_alerts=repl_alert,
+        promotion_candidates=promo_candidates,
     )
 
 

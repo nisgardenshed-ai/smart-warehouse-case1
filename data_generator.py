@@ -84,45 +84,45 @@ def _build_catalog_seed() -> list[dict]:
     """Hand-curated starter catalog; expanded deterministically by catalog size."""
     seeds: list[dict] = [
         # Non-flu chronic
-        {"name": "Amlodipine 5mg Tablet",       "tier": TIER_NON_FLU,        "rx": True,  "pediatric": False, "temp": TEMP_ROOM,   "shelf": 730, "unit_price": 12.0},
-        {"name": "Metformin 500mg Tablet",       "tier": TIER_NON_FLU,        "rx": True,  "pediatric": False, "temp": TEMP_ROOM,   "shelf": 730, "unit_price": 8.5},
-        {"name": "Atorvastatin 20mg Tablet",     "tier": TIER_NON_FLU,        "rx": True,  "pediatric": False, "temp": TEMP_ROOM,   "shelf": 730, "unit_price": 22.0},
-        {"name": "Losartan 50mg Tablet",         "tier": TIER_NON_FLU,        "rx": True,  "pediatric": False, "temp": TEMP_ROOM,   "shelf": 730, "unit_price": 15.0},
-        {"name": "Omeprazole 20mg Capsule",      "tier": TIER_NON_FLU,        "rx": True,  "pediatric": False, "temp": TEMP_ROOM,   "shelf": 540, "unit_price": 18.0},
-        {"name": "Levothyroxine 50mcg Tablet",   "tier": TIER_NON_FLU,        "rx": True,  "pediatric": False, "temp": TEMP_ROOM,   "shelf": 730, "unit_price": 25.0},
-        {"name": "Salbutamol 100mcg Inhaler",    "tier": TIER_NON_FLU,        "rx": True,  "pediatric": False, "temp": TEMP_ROOM,   "shelf": 365, "unit_price": 48.0},
-        {"name": "Paracetamol 500mg Tablet",     "tier": TIER_NON_FLU,        "rx": False, "pediatric": False, "temp": TEMP_ROOM,   "shelf": 730, "unit_price": 4.0},
-        {"name": "Ibuprofen 200mg Tablet",       "tier": TIER_NON_FLU,        "rx": False, "pediatric": False, "temp": TEMP_ROOM,   "shelf": 730, "unit_price": 5.5},
-        {"name": "Cetirizine 10mg Tablet",       "tier": TIER_NON_FLU,        "rx": False, "pediatric": False, "temp": TEMP_ROOM,   "shelf": 540, "unit_price": 9.0},
-        {"name": "Vitamin D3 1000IU Capsule",    "tier": TIER_NON_FLU,        "rx": False, "pediatric": False, "temp": TEMP_ROOM,   "shelf": 540, "unit_price": 28.0},
-        {"name": "Calcium Carbonate 600mg Tab",  "tier": TIER_NON_FLU,        "rx": False, "pediatric": False, "temp": TEMP_ROOM,   "shelf": 730, "unit_price": 11.0},
+        {"name": "Amlodipine 5mg Tablet",       "tier": TIER_NON_FLU,        "rx": True,  "pediatric": False, "temp": TEMP_ROOM,   "shelf": 730, "unit_price": 12.0,  "category": "Western"},
+        {"name": "Metformin 500mg Tablet",       "tier": TIER_NON_FLU,        "rx": True,  "pediatric": False, "temp": TEMP_ROOM,   "shelf": 730, "unit_price": 8.5,   "category": "Western"},
+        {"name": "Atorvastatin 20mg Tablet",     "tier": TIER_NON_FLU,        "rx": True,  "pediatric": False, "temp": TEMP_ROOM,   "shelf": 730, "unit_price": 22.0,  "category": "Western"},
+        {"name": "Losartan 50mg Tablet",         "tier": TIER_NON_FLU,        "rx": True,  "pediatric": False, "temp": TEMP_ROOM,   "shelf": 730, "unit_price": 15.0,  "category": "Western"},
+        {"name": "Omeprazole 20mg Capsule",      "tier": TIER_NON_FLU,        "rx": True,  "pediatric": False, "temp": TEMP_ROOM,   "shelf": 540, "unit_price": 18.0,  "category": "Western"},
+        {"name": "Levothyroxine 50mcg Tablet",   "tier": TIER_NON_FLU,        "rx": True,  "pediatric": False, "temp": TEMP_ROOM,   "shelf": 730, "unit_price": 25.0,  "category": "Western"},
+        {"name": "Salbutamol 100mcg Inhaler",    "tier": TIER_NON_FLU,        "rx": True,  "pediatric": False, "temp": TEMP_ROOM,   "shelf": 365, "unit_price": 48.0,  "category": "Device"},
+        {"name": "Paracetamol 500mg Tablet",     "tier": TIER_NON_FLU,        "rx": False, "pediatric": False, "temp": TEMP_ROOM,   "shelf": 730, "unit_price": 4.0,   "category": "Western"},
+        {"name": "Ibuprofen 200mg Tablet",       "tier": TIER_NON_FLU,        "rx": False, "pediatric": False, "temp": TEMP_ROOM,   "shelf": 730, "unit_price": 5.5,   "category": "Western"},
+        {"name": "Cetirizine 10mg Tablet",       "tier": TIER_NON_FLU,        "rx": False, "pediatric": False, "temp": TEMP_ROOM,   "shelf": 540, "unit_price": 9.0,   "category": "Western"},
+        {"name": "Vitamin D3 1000IU Capsule",    "tier": TIER_NON_FLU,        "rx": False, "pediatric": False, "temp": TEMP_ROOM,   "shelf": 540, "unit_price": 28.0,  "category": "Western"},
+        {"name": "Calcium Carbonate 600mg Tab",  "tier": TIER_NON_FLU,        "rx": False, "pediatric": False, "temp": TEMP_ROOM,   "shelf": 730, "unit_price": 11.0,  "category": "Western"},
 
         # Mild OTC flu
-        {"name": "Acetaminophen-Caffeine Tab",   "tier": TIER_MILD_OTC,      "rx": False, "pediatric": False, "temp": TEMP_ROOM,   "shelf": 365, "unit_price": 6.5},
-        {"name": "Pseudoephedrine 30mg Tab",     "tier": TIER_MILD_OTC,      "rx": False, "pediatric": False, "temp": TEMP_ROOM,   "shelf": 365, "unit_price": 7.0},
-        {"name": "Dextromethorphan Syrup 100ml", "tier": TIER_MILD_OTC,      "rx": False, "pediatric": True,  "temp": TEMP_ROOM,   "shelf": 365, "unit_price": 18.0},
-        {"name": "Guaifenesin 600mg ER Tab",     "tier": TIER_MILD_OTC,      "rx": False, "pediatric": False, "temp": TEMP_ROOM,   "shelf": 365, "unit_price": 14.0},
-        {"name": "Phenylephrine Nasal Spray",    "tier": TIER_MILD_OTC,      "rx": False, "pediatric": False, "temp": TEMP_ROOM,   "shelf": 365, "unit_price": 22.0},
-        {"name": "Children Cold Syrup 60ml",     "tier": TIER_MILD_OTC,      "rx": False, "pediatric": True,  "temp": TEMP_ROOM,   "shelf": 270, "unit_price": 26.0},
-        {"name": "Zinc Lozenge 5mg",             "tier": TIER_MILD_OTC,      "rx": False, "pediatric": False, "temp": TEMP_ROOM,   "shelf": 365, "unit_price": 9.5},
+        {"name": "Acetaminophen-Caffeine Tab",   "tier": TIER_MILD_OTC,      "rx": False, "pediatric": False, "temp": TEMP_ROOM,   "shelf": 365, "unit_price": 6.5,   "category": "Western"},
+        {"name": "Pseudoephedrine 30mg Tab",     "tier": TIER_MILD_OTC,      "rx": False, "pediatric": False, "temp": TEMP_ROOM,   "shelf": 365, "unit_price": 7.0,   "category": "Western"},
+        {"name": "Dextromethorphan Syrup 100ml", "tier": TIER_MILD_OTC,      "rx": False, "pediatric": True,  "temp": TEMP_ROOM,   "shelf": 365, "unit_price": 18.0,  "category": "Western"},
+        {"name": "Guaifenesin 600mg ER Tab",     "tier": TIER_MILD_OTC,      "rx": False, "pediatric": False, "temp": TEMP_ROOM,   "shelf": 365, "unit_price": 14.0,  "category": "Western"},
+        {"name": "Phenylephrine Nasal Spray",    "tier": TIER_MILD_OTC,      "rx": False, "pediatric": False, "temp": TEMP_ROOM,   "shelf": 365, "unit_price": 22.0,  "category": "Western"},
+        {"name": "Children Cold Syrup 60ml",     "tier": TIER_MILD_OTC,      "rx": False, "pediatric": True,  "temp": TEMP_ROOM,   "shelf": 270, "unit_price": 26.0,  "category": "Western"},
+        {"name": "Zinc Lozenge 5mg",             "tier": TIER_MILD_OTC,      "rx": False, "pediatric": False, "temp": TEMP_ROOM,   "shelf": 365, "unit_price": 9.5,   "category": "Western"},
 
         # Moderate Rx flu
-        {"name": "Oseltamivir 75mg Capsule",     "tier": TIER_MODERATE_RX,   "rx": True,  "pediatric": False, "temp": TEMP_ROOM,   "shelf": 365, "unit_price": 38.0},
-        {"name": "Oseltamivir 30mg Pediatric",   "tier": TIER_MODERATE_RX,   "rx": True,  "pediatric": True,  "temp": TEMP_ROOM,   "shelf": 365, "unit_price": 42.0},
-        {"name": "Baloxavir 20mg Tablet",        "tier": TIER_MODERATE_RX,   "rx": True,  "pediatric": False, "temp": TEMP_ROOM,   "shelf": 365, "unit_price": 95.0},
-        {"name": "Zanamivir Inhalation 5mg",     "tier": TIER_MODERATE_RX,   "rx": True,  "pediatric": False, "temp": TEMP_ROOM,   "shelf": 365, "unit_price": 110.0},
-        {"name": "Amantadine 100mg Capsule",     "tier": TIER_MODERATE_RX,   "rx": True,  "pediatric": False, "temp": TEMP_ROOM,   "shelf": 540, "unit_price": 19.0},
-        {"name": "Rimantadine 100mg Tablet",     "tier": TIER_MODERATE_RX,   "rx": True,  "pediatric": False, "temp": TEMP_ROOM,   "shelf": 540, "unit_price": 24.0},
+        {"name": "Oseltamivir 75mg Capsule",     "tier": TIER_MODERATE_RX,   "rx": True,  "pediatric": False, "temp": TEMP_ROOM,   "shelf": 365, "unit_price": 38.0,  "category": "Western"},
+        {"name": "Oseltamivir 30mg Pediatric",   "tier": TIER_MODERATE_RX,   "rx": True,  "pediatric": True,  "temp": TEMP_ROOM,   "shelf": 365, "unit_price": 42.0,  "category": "Western"},
+        {"name": "Baloxavir 20mg Tablet",        "tier": TIER_MODERATE_RX,   "rx": True,  "pediatric": False, "temp": TEMP_ROOM,   "shelf": 365, "unit_price": 95.0,  "category": "Western"},
+        {"name": "Zanamivir Inhalation 5mg",     "tier": TIER_MODERATE_RX,   "rx": True,  "pediatric": False, "temp": TEMP_ROOM,   "shelf": 365, "unit_price": 110.0, "category": "Device"},
+        {"name": "Amantadine 100mg Capsule",     "tier": TIER_MODERATE_RX,   "rx": True,  "pediatric": False, "temp": TEMP_ROOM,   "shelf": 540, "unit_price": 19.0,  "category": "Western"},
+        {"name": "Rimantadine 100mg Tablet",     "tier": TIER_MODERATE_RX,   "rx": True,  "pediatric": False, "temp": TEMP_ROOM,   "shelf": 540, "unit_price": 24.0,  "category": "Western"},
 
         # Severe hospital / vaccine
-        {"name": "Quadrivalent Flu Vaccine 0.5ml",     "tier": TIER_SEVERE_HOSP, "rx": True, "pediatric": False, "temp": TEMP_COLD,   "shelf": 365, "unit_price": 148.0},
-        {"name": "Pediatric Flu Vaccine 0.25ml",       "tier": TIER_SEVERE_HOSP, "rx": True, "pediatric": True,  "temp": TEMP_COLD,   "shelf": 365, "unit_price": 138.0},
-        {"name": "H1N1 Monovalent Vaccine 0.5ml",      "tier": TIER_SEVERE_HOSP, "rx": True, "pediatric": False, "temp": TEMP_COLD,   "shelf": 365, "unit_price": 168.0},
-        {"name": "mRNA Influenza Vaccine 0.3ml",       "tier": TIER_SEVERE_HOSP, "rx": True, "pediatric": False, "temp": TEMP_FROZEN, "shelf": 270, "unit_price": 580.0},
-        {"name": "Pneumococcal Conjugate 13v 0.5ml",   "tier": TIER_SEVERE_HOSP, "rx": True, "pediatric": False, "temp": TEMP_COLD,   "shelf": 365, "unit_price": 198.0},
-        {"name": "IV Peramivir 200mg Vial",            "tier": TIER_SEVERE_HOSP, "rx": True, "pediatric": False, "temp": TEMP_ROOM,   "shelf": 365, "unit_price": 880.0},
-        {"name": "Cell-Based Flu Vaccine 0.5ml",       "tier": TIER_SEVERE_HOSP, "rx": True, "pediatric": False, "temp": TEMP_COLD,   "shelf": 365, "unit_price": 220.0},
-        {"name": "Adjuvanted Flu Vaccine 0.5ml",       "tier": TIER_SEVERE_HOSP, "rx": True, "pediatric": False, "temp": TEMP_COLD,   "shelf": 365, "unit_price": 245.0},
+        {"name": "Quadrivalent Flu Vaccine 0.5ml",     "tier": TIER_SEVERE_HOSP, "rx": True, "pediatric": False, "temp": TEMP_COLD,   "shelf": 365, "unit_price": 148.0, "category": "Device"},
+        {"name": "Pediatric Flu Vaccine 0.25ml",       "tier": TIER_SEVERE_HOSP, "rx": True, "pediatric": True,  "temp": TEMP_COLD,   "shelf": 365, "unit_price": 138.0, "category": "Device"},
+        {"name": "H1N1 Monovalent Vaccine 0.5ml",      "tier": TIER_SEVERE_HOSP, "rx": True, "pediatric": False, "temp": TEMP_COLD,   "shelf": 365, "unit_price": 168.0, "category": "Device"},
+        {"name": "mRNA Influenza Vaccine 0.3ml",       "tier": TIER_SEVERE_HOSP, "rx": True, "pediatric": False, "temp": TEMP_FROZEN, "shelf": 270, "unit_price": 580.0, "category": "Device"},
+        {"name": "Pneumococcal Conjugate 13v 0.5ml",   "tier": TIER_SEVERE_HOSP, "rx": True, "pediatric": False, "temp": TEMP_COLD,   "shelf": 365, "unit_price": 198.0, "category": "Device"},
+        {"name": "IV Peramivir 200mg Vial",            "tier": TIER_SEVERE_HOSP, "rx": True, "pediatric": False, "temp": TEMP_ROOM,   "shelf": 365, "unit_price": 880.0, "category": "Western"},
+        {"name": "Cell-Based Flu Vaccine 0.5ml",       "tier": TIER_SEVERE_HOSP, "rx": True, "pediatric": False, "temp": TEMP_COLD,   "shelf": 365, "unit_price": 220.0, "category": "Device"},
+        {"name": "Adjuvanted Flu Vaccine 0.5ml",       "tier": TIER_SEVERE_HOSP, "rx": True, "pediatric": False, "temp": TEMP_COLD,   "shelf": 365, "unit_price": 245.0, "category": "Device"},
     ]
     return seeds
 
@@ -152,7 +152,7 @@ def build_catalog(size: int, include_pediatric: bool, seed: int) -> pd.DataFrame
     catalog = pd.DataFrame(rows[:size])
     catalog.reset_index(drop=True, inplace=True)
     catalog["sku_id"] = [f"SKU{1000 + i:04d}" for i in range(len(catalog))]
-    return catalog[["sku_id", "name", "tier", "rx", "pediatric", "temp", "shelf", "unit_price"]]
+    return catalog[["sku_id", "name", "tier", "rx", "pediatric", "temp", "shelf", "unit_price", "category"]]
 
 
 # ---------------------------------------------------------------------------
@@ -292,6 +292,7 @@ def generate_orders(
             "rx": bool(sku["rx"]),
             "pediatric": bool(sku["pediatric"]),
             "temp": sku["temp"],
+            "category": sku.get("category", "Western"),
             "qty": int(qty),
             "unit_price": float(sku["unit_price"]),
             "case_value": round(float(sku["unit_price"]) * int(qty), 2),

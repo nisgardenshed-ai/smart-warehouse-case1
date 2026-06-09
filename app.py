@@ -58,6 +58,7 @@ from metrics import (
     transport_kpis,
 )
 from tooltip import GLOSSARY, TOOLTIPS, render_help_panel
+from pages.inventory import inventory_page
 from visualization import (
     batch_size_histogram,
     client_breakdown_chart,
@@ -770,56 +771,15 @@ def wave_planning_page():
 
 
 # ---------------------------------------------------------------------------
-# Page: Inventory
+# Page: Inventory (delegated to pages/inventory.py)
 # ---------------------------------------------------------------------------
-def inventory_page():
-    st.title("Inventory")
-    st.caption("Stock health, cold-chain capacity, and exception alerts.")
-    st.divider()
-
-    _info_card(
-        "How this page works",
-        key_signals=[
-            "Near-expiry share — Stock with ≤90 days remaining shelf life. Accelerates under flu pressure.",
-            "Cold-chain capacity — Frozen and cold storage utilization vs ambient.",
-            "General scrap vs flu scrap — Baseline 4.8% grows with scenario intensity.",
-        ],
-        how_to_use=[
-            "Sort by expiry date — Focus on red (<30d) and amber (30-60d) buckets first.",
-            "Check cold-chain load — If cold capacity is near limit, delay ambient restocking.",
-            "Watch flu scrap acceleration — Values above 20% signal a procurement review.",
-        ],
-    )
-
-    inv_cols = st.columns(4)
-    with inv_cols[0]:
-        _kpi_card("Near-expiry items", f"{ik.near_expiry_items}", ik.acceleration_flu_pct)
-    with inv_cols[1]:
-        cold_share = float((data["orders"]["temp"] != TEMP_ROOM).mean() * 100)
-        cold_share_base = float((baseline["orders"]["temp"] != TEMP_ROOM).mean() * 100)
-        _kpi_card("Cold-chain share", f"{cold_share:.1f}%", cold_share - cold_share_base)
-    with inv_cols[2]:
-        _kpi_card("General scrap", f"{ik.general_scrap_pct:.2f}%", 0.0)
-    with inv_cols[3]:
-        _kpi_card("Flu scrap", f"{ik.flu_scrap_pct:.2f}%", ik.acceleration_flu_pct)
-
-    st.markdown("<br>", unsafe_allow_html=True)
-
-    near_df = near_expiry_table(data["orders"], max_rows=80)
-    if near_df.empty:
-        st.info("No near-expiry items in the current dataset.")
-    else:
-        st.markdown("#### Near-Expiry Alert (≤90 days)")
-        styled = near_df.style.apply(
-            lambda r: [f"background-color: {r['bucket_color']}; color: black" for _ in r],
-            axis=1,
-        )
-        st.dataframe(styled, use_container_width=True, key="inv_near_table")
-
-    st.plotly_chart(
-        client_breakdown_chart(demand_split_by_client(st.session_state.scenario_mult)),
-        use_container_width=True,
-        key="inv_client_breakdown",
+def _inventory_page_wrapper() -> None:
+    """Thin wrapper passing global data into the extracted inventory page."""
+    inventory_page(
+        data=data,
+        baseline=baseline,
+        currency=st.session_state.currency,
+        scenario_mult=st.session_state.scenario_mult,
     )
 
 
@@ -1037,7 +997,7 @@ with st.sidebar:
 pages = [
     st.Page(dashboard_page, title="Dashboard", icon="📊"),
     st.Page(wave_planning_page, title="Wave Planning", icon="🌊"),
-    st.Page(inventory_page, title="Inventory", icon="📦"),
+    st.Page(_inventory_page_wrapper, title="Inventory", icon="📦"),
     st.Page(fefo_expiry_page, title="FEFO & Expiry", icon="⏰"),
     st.Page(whatif_page, title="What-If", icon="🔧"),
     st.Page(documentation_page, title="Documentation", icon="📖"),

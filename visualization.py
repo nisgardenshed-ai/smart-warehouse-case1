@@ -500,6 +500,118 @@ def ml_vs_random_chart(ai_dist: float, rand_dist: float, ai_cost: float, rand_co
 
 
 # ---------------------------------------------------------------------------
+# Bin-level inventory heatmap (aggregated by location)
+# ---------------------------------------------------------------------------
+def bin_inventory_heatmap(orders: pd.DataFrame, warehouse: pd.DataFrame) -> go.Figure:
+    if orders.empty:
+        return go.Figure().update_layout(title="No orders to plot", template="plotly_white")
+    bin_agg = orders.groupby("location_id").agg(
+        total_qty=("qty", "sum"),
+        total_value=("case_value", "sum"),
+        n_skus=("sku_id", "nunique"),
+    ).reset_index()
+    merged = warehouse.merge(bin_agg, on="location_id", how="left")
+    merged["total_qty"] = merged["total_qty"].fillna(0)
+    merged["utilization"] = (merged["total_qty"] / merged["total_qty"].max() * 100).fillna(0)
+
+    fig = px.scatter(
+        merged, x="x", y="y",
+        color="total_qty", size="total_qty",
+        color_continuous_scale="YlOrRd",
+        hover_data=["location_id", "zone", "total_qty", "n_skus"],
+        title="Bin-Level Inventory Heatmap (Qty per Location)",
+    )
+    fig.update_layout(
+        xaxis_title="X (m)", yaxis_title="Y (m)",
+        template="plotly_white", height=520,
+    )
+    return fig
+
+
+# ---------------------------------------------------------------------------
+# SKU category distribution (Western / TCM / Device)
+# ---------------------------------------------------------------------------
+def sku_category_chart(orders: pd.DataFrame) -> go.Figure:
+    if orders.empty or "category" not in orders.columns:
+        return go.Figure().update_layout(title="No category data", template="plotly_white")
+    cat_df = orders.groupby("category").agg(
+        sku_count=("sku_id", "nunique"),
+        total_value=("case_value", "sum"),
+    ).reset_index()
+    colors = {"Western": "#3B82F6", "TCM": "#22C55E", "Device": "#F59E0B"}
+    fig = go.Figure()
+    fig.add_trace(go.Bar(
+        x=cat_df["category"], y=cat_df["sku_count"],
+        name="SKU Count", marker_color=[colors.get(c, "#94A3B8") for c in cat_df["category"]],
+        text=cat_df["sku_count"], textposition="outside",
+    ))
+    fig.add_trace(go.Bar(
+        x=cat_df["category"], y=cat_df["total_value"],
+        name="Total Value (CNY)", marker_color=[colors.get(c, "#94A3B8") for c in cat_df["category"]],
+        text=[f"{v:,.0f}" for v in cat_df["total_value"]], textposition="outside",
+        yaxis="y2",
+    ))
+    fig.update_layout(
+        title="Inventory by SKU Category",
+        barmode="group",
+        template="plotly_white", height=440,
+        yaxis=dict(title="SKU Count"),
+        yaxis2=dict(title="Total Value (CNY)", overlaying="y", side="right"),
+        legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1),
+    )
+    return fig
+
+
+# ---------------------------------------------------------------------------
+# Temperature zone inventory breakdown
+# ---------------------------------------------------------------------------
+def temp_zone_inventory_chart(orders: pd.DataFrame) -> go.Figure:
+    if orders.empty:
+        return go.Figure().update_layout(title="No orders", template="plotly_white")
+    temp_df = orders.groupby("temp").agg(
+        sku_count=("sku_id", "nunique"),
+        total_qty=("qty", "sum"),
+        total_value=("case_value", "sum"),
+    ).reset_index()
+    fig = go.Figure()
+    fig.add_trace(go.Pie(
+        labels=temp_df["temp"], values=temp_df["total_value"],
+        hole=0.5,
+        marker_colors=[TEMP_COLORS.get(t, "#94A3B8") for t in temp_df["temp"]],
+        name="By Value",
+    ))
+    fig.update_layout(
+        title="Inventory Value by Temperature Zone",
+        template="plotly_white", height=440,
+        annotations=[dict(text="Value", x=0.5, y=0.5, font_size=18, showarrow=False)],
+    )
+    return fig
+
+
+# ---------------------------------------------------------------------------
+# Inventory turnover distribution
+# ---------------------------------------------------------------------------
+def turnover_distribution_chart(orders: pd.DataFrame) -> go.Figure:
+    if orders.empty:
+        return go.Figure().update_layout(title="No orders", template="plotly_white")
+    # Synthetic turnover = shelf_remaining * 0.22
+    orders = orders.copy()
+    orders["turnover_days"] = (orders["shelf_remaining_days"] * 0.22).round(0)
+    fig = px.histogram(
+        orders, x="turnover_days", color="temp",
+        color_discrete_map=TEMP_COLORS,
+        nbins=30,
+        title="Inventory Turnover Days Distribution (Synthetic)",
+    )
+    fig.update_layout(
+        xaxis_title="Estimated Turnover Days",
+        yaxis_title="Order Lines",
+        template="plotly_white", height=440,
+    )
+    return fig
+
+
+# ---------------------------------------------------------------------------
 # Glossary tab
 # ---------------------------------------------------------------------------
 def render_glossary() -> None:
